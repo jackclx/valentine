@@ -81,18 +81,53 @@ backBtn.addEventListener('click', () => {
 
 const randomSlug = () => Math.random().toString(36).slice(2, 8)
 
+const compressImage = (file, maxSize = 1600, quality = 0.82) =>
+  new Promise((resolve, reject) => {
+    const img = new Image()
+    const reader = new FileReader()
+
+    reader.onload = () => {
+      img.onload = () => {
+        const scale = Math.min(1, maxSize / Math.max(img.width, img.height))
+        const width = Math.round(img.width * scale)
+        const height = Math.round(img.height * scale)
+
+        const canvas = document.createElement('canvas')
+        canvas.width = width
+        canvas.height = height
+        const ctx = canvas.getContext('2d')
+        ctx.drawImage(img, 0, 0, width, height)
+
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) return reject(new Error('Image compression failed.'))
+            resolve(blob)
+          },
+          'image/jpeg',
+          quality
+        )
+      }
+      img.onerror = () => reject(new Error('Image load failed.'))
+      img.src = reader.result
+    }
+
+    reader.onerror = () => reject(new Error('Image read failed.'))
+    reader.readAsDataURL(file)
+  })
+
 const uploadPhotos = async (slug) => {
   const bucket = 'valentine-photos'
   const urls = []
 
   for (let i = 0; i < selectedFiles.length; i += 1) {
     const file = selectedFiles[i]
-    const ext = file.name.split('.').pop() || 'jpg'
-    const path = `${slug}/photo-${i + 1}.${ext}`
+    const compressed = await compressImage(file)
+    const path = `${slug}/photo-${i + 1}.jpg`
 
-    const { error } = await supabase.storage.from(bucket).upload(path, file, {
+    const { error } = await supabase.storage.from(bucket).upload(path, compressed, {
       cacheControl: '3600',
       upsert: true,
+      contentType: 'image/jpeg',
     })
     if (error) throw error
 
