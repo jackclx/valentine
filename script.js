@@ -1,6 +1,12 @@
+;(() => {
 const SUPABASE_URL = 'https://tzzgtvbvyeoittwrtztl.supabase.co'
 const SUPABASE_KEY = 'sb_publishable_kbW9cbIcGxIFm-mZAkyVxg_i16mVuGD'
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+const supabase =
+  window.__supabaseClient ||
+  (window.__supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  ))
 
 const yesBtn = document.getElementById('yesBtn')
 const noBtn = document.getElementById('noBtn')
@@ -150,3 +156,4 @@ const loadPage = async () => {
 }
 
 loadPage()
+})()
