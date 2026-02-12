@@ -46,32 +46,7 @@ body {
   box-shadow: var(--shadow);
 }
 
-.steps {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.step {
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  border: 2px solid rgba(255, 92, 138, 0.4);
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  color: var(--accent-dark);
-  background: #fff;
-}
-
-.step.active {
-  background: var(--accent);
-  color: white;
-  border-color: var(--accent);
-}
-
-.panel h2 {
+.card h2 {
   margin: 6px 0 12px;
   font-size: 1.2rem;
 }
@@ -129,15 +104,8 @@ textarea {
   border-radius: 10px;
 }
 
-.actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 16px;
-}
-
 .primary,
 .ghost {
-  flex: 1;
   border: none;
   border-radius: 999px;
   padding: 12px;
@@ -170,6 +138,11 @@ textarea {
   border-radius: 12px;
   padding: 12px;
   word-break: break-word;
+}
+
+.full {
+  width: 100%;
+  margin-top: 16px;
 }
 
 .hidden { display: none; }

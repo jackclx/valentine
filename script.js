@@ -43,13 +43,15 @@ const noPhrases = [
 let noClickCount = 0
 let yesScale = 1
 let photoList = []
+let photoIndex = 0
 
 const randomFrom = (arr) => arr[Math.floor(Math.random() * arr.length)]
 
 const addPhoto = () => {
   if (photoList.length === 0) return
   const img = document.createElement('img')
-  img.src = randomFrom(photoList)
+  img.src = photoList[photoIndex % photoList.length]
+  photoIndex += 1
   img.alt = 'Us'
   img.className = 'photo'
   mediaArea.appendChild(img)
@@ -148,6 +150,7 @@ const loadPage = async () => {
   introLine.textContent = data.opening_message
   finalMessage.textContent = data.final_message
   photoList = Array.isArray(data.photos) ? data.photos : []
+  photoIndex = 0
 
   if (photoList.length > 0) {
     basePhoto.src = photoList[0]

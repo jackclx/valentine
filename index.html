@@ -21,61 +21,38 @@
       </header>
 
       <section class="card" id="wizard">
-        <div class="steps">
-          <div class="step active" data-step="1">1</div>
-          <div class="step" data-step="2">2</div>
-          <div class="step" data-step="3">3</div>
-        </div>
+        <h2>Customize Your Page</h2>
+        <label class="field">
+          <span>Opening message</span>
+          <textarea
+            id="openingMessage"
+            rows="3"
+            placeholder="Hey baby, you just received your Alo gift for Valentine’s Day 💝"
+            required
+          ></textarea>
+        </label>
+        <label class="field">
+          <span>Final message</span>
+          <textarea
+            id="finalMessage"
+            rows="4"
+            placeholder="Write your sweet note for the YES screen..."
+            required
+          ></textarea>
+        </label>
 
-        <div class="panel" data-panel="1">
-          <h2>Step 1: Messages</h2>
-          <label class="field">
-            <span>Opening message</span>
-            <textarea
-              id="openingMessage"
-              rows="3"
-              placeholder="Hey baby, you just received your Alo gift for Valentine’s Day 💝"
-              required
-            ></textarea>
-          </label>
-          <label class="field">
-            <span>Final message</span>
-            <textarea
-              id="finalMessage"
-              rows="4"
-              placeholder="Write your sweet note for the YES screen..."
-              required
-            ></textarea>
-          </label>
-        </div>
+        <h2>Photos (up to 10)</h2>
+        <label class="upload">
+          <input id="photoInput" type="file" accept="image/*" multiple />
+          <span>Tap to upload</span>
+        </label>
+        <p class="hint" id="photoHint">0 of 10 selected</p>
+        <div class="preview" id="photoPreview"></div>
 
-        <div class="panel hidden" data-panel="2">
-          <h2>Step 2: Photos (up to 10)</h2>
-          <label class="upload">
-            <input id="photoInput" type="file" accept="image/*" multiple />
-            <span>Tap to upload</span>
-          </label>
-          <p class="hint" id="photoHint">0 of 10 selected</p>
-          <div class="preview" id="photoPreview"></div>
-        </div>
-
-        <div class="panel hidden" data-panel="3">
-          <h2>Step 3: Generate link</h2>
-          <div class="summary">
-            <p><strong>Opening:</strong> <span id="summaryOpening">—</span></p>
-            <p><strong>Final:</strong> <span id="summaryFinal">—</span></p>
-            <p><strong>Photos:</strong> <span id="summaryPhotos">0</span></p>
-          </div>
-          <button id="generateBtn" class="primary" type="button">
-            Generate Link
-          </button>
-          <div id="result" class="result hidden"></div>
-        </div>
-
-        <div class="actions">
-          <button id="backBtn" class="ghost" type="button">Back</button>
-          <button id="nextBtn" class="primary" type="button">Next</button>
-        </div>
+        <button id="generateBtn" class="primary full" type="button">
+          Generate Link
+        </button>
+        <div id="result" class="result hidden"></div>
       </section>
     </main>
 

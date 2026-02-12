@@ -15,36 +15,10 @@ const finalMessage = document.getElementById('finalMessage')
 const photoInput = document.getElementById('photoInput')
 const photoPreview = document.getElementById('photoPreview')
 const photoHint = document.getElementById('photoHint')
-const summaryOpening = document.getElementById('summaryOpening')
-const summaryFinal = document.getElementById('summaryFinal')
-const summaryPhotos = document.getElementById('summaryPhotos')
-const nextBtn = document.getElementById('nextBtn')
-const backBtn = document.getElementById('backBtn')
 const generateBtn = document.getElementById('generateBtn')
 const result = document.getElementById('result')
-const stepDots = document.querySelectorAll('.step')
-const panels = document.querySelectorAll('.panel')
 
-let currentStep = 1
 let selectedFiles = []
-
-const setStep = (step) => {
-  currentStep = step
-  panels.forEach((panel) => {
-    panel.classList.toggle('hidden', Number(panel.dataset.panel) !== step)
-  })
-  stepDots.forEach((dot) => {
-    dot.classList.toggle('active', Number(dot.dataset.step) <= step)
-  })
-  backBtn.disabled = step === 1
-  nextBtn.classList.toggle('hidden', step === 3)
-}
-
-const updateSummary = () => {
-  summaryOpening.textContent = openingMessage.value.trim() || '—'
-  summaryFinal.textContent = finalMessage.value.trim() || '—'
-  summaryPhotos.textContent = String(selectedFiles.length)
-}
 
 const renderPreview = () => {
   photoPreview.innerHTML = ''
@@ -60,29 +34,6 @@ const renderPreview = () => {
 photoInput.addEventListener('change', (event) => {
   selectedFiles = Array.from(event.target.files || []).slice(0, MAX_PHOTOS)
   renderPreview()
-})
-
-nextBtn.addEventListener('click', () => {
-  if (currentStep === 1) {
-    if (!openingMessage.value.trim() || !finalMessage.value.trim()) {
-      alert('Please fill both messages.')
-      return
-    }
-  }
-
-  if (currentStep === 2) {
-    if (selectedFiles.length === 0) {
-      alert('Please add at least 1 photo.')
-      return
-    }
-    updateSummary()
-  }
-
-  if (currentStep < 3) setStep(currentStep + 1)
-})
-
-backBtn.addEventListener('click', () => {
-  if (currentStep > 1) setStep(currentStep - 1)
 })
 
 const randomSlug = () => Math.random().toString(36).slice(2, 8)
@@ -145,6 +96,15 @@ const uploadPhotos = async (slug) => {
 }
 
 generateBtn.addEventListener('click', async () => {
+  if (!openingMessage.value.trim() || !finalMessage.value.trim()) {
+    alert('Please fill both messages.')
+    return
+  }
+  if (selectedFiles.length === 0) {
+    alert('Please add at least 1 photo.')
+    return
+  }
+
   generateBtn.disabled = true
   generateBtn.textContent = 'Generating...'
   result.classList.add('hidden')
@@ -180,6 +140,4 @@ generateBtn.addEventListener('click', async () => {
     generateBtn.textContent = 'Generate Link'
   }
 })
-
-setStep(1)
 })()
