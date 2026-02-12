@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Be My Valentine?</title>
-    <link rel="stylesheet" href="styles.css" />
+    <title>Valentine Builder</title>
+    <link rel="stylesheet" href="builder.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,48 +13,72 @@
     />
   </head>
   <body>
-    <main class="app">
-      <section class="card" id="screen-question" aria-live="polite">
-        <div class="hearts" aria-hidden="true">
-          <span class="heart h1">❤</span>
-          <span class="heart h2">❤</span>
-          <span class="heart h3">❤</span>
-          <span class="heart h4">❤</span>
-          <span class="heart h5">❤</span>
+    <main class="builder">
+      <header class="hero">
+        <h1>Make Your Valentine Page</h1>
+        <p>Customize the first message, final message, and up to 10 photos.</p>
+      </header>
+
+      <section class="card" id="wizard">
+        <div class="steps">
+          <div class="step active" data-step="1">1</div>
+          <div class="step" data-step="2">2</div>
+          <div class="step" data-step="3">3</div>
         </div>
 
-        <h1>
-          <span id="introLine"
-            >Hey baby, you just received your Alo gift for Valentine’s Day
-            💝</span
-          ><br />
-          <span id="subLine" class="sub">So now the question is…</span>
-          <span class="big">Will you be my Valentine?</span>
-        </h1>
-
-        <div class="buttons">
-          <button id="yesBtn" class="btn btn-yes" type="button">YES</button>
-          <button id="noBtn" class="btn btn-no" type="button">NO</button>
+        <div class="panel" data-panel="1">
+          <h2>Step 1: Messages</h2>
+          <label class="field">
+            <span>Opening message</span>
+            <textarea
+              id="openingMessage"
+              rows="3"
+              placeholder="Hey baby, you just received your Alo gift for Valentine’s Day 💝"
+              required
+            ></textarea>
+          </label>
+          <label class="field">
+            <span>Final message</span>
+            <textarea
+              id="finalMessage"
+              rows="4"
+              placeholder="Write your sweet note for the YES screen..."
+              required
+            ></textarea>
+          </label>
         </div>
 
-        <div class="media-area" id="mediaArea" aria-hidden="true">
-          <img src="images/landing.jpg" alt="Us" class="photo base-photo" />
+        <div class="panel hidden" data-panel="2">
+          <h2>Step 2: Photos (up to 10)</h2>
+          <label class="upload">
+            <input id="photoInput" type="file" accept="image/*" multiple />
+            <span>Tap to upload</span>
+          </label>
+          <p class="hint" id="photoHint">0 of 10 selected</p>
+          <div class="preview" id="photoPreview"></div>
         </div>
-      </section>
 
-      <section class="card celebrate hidden" id="screen-yes" aria-live="polite">
-        <h2>YAY!!! 💖🥹 OFC you’d say yes!</h2>
-        <p class="romantic">
-          Although we are 13,593 km apart, I hope you can feel my love! Stay
-          tuned for your cute flowers on Valentines day! I love you so much
-          bby!!! We will spend the remaining valentines day together okayyyyy!
-        </p>
-        <img src="images/final.jpg" alt="Us" class="photo celebrate-photo" />
-        <div class="confetti" aria-hidden="true"></div>
-        <button id="resetBtn" class="btn btn-yes" type="button">Replay</button>
+        <div class="panel hidden" data-panel="3">
+          <h2>Step 3: Generate link</h2>
+          <div class="summary">
+            <p><strong>Opening:</strong> <span id="summaryOpening">—</span></p>
+            <p><strong>Final:</strong> <span id="summaryFinal">—</span></p>
+            <p><strong>Photos:</strong> <span id="summaryPhotos">0</span></p>
+          </div>
+          <button id="generateBtn" class="primary" type="button">
+            Generate Link
+          </button>
+          <div id="result" class="result hidden"></div>
+        </div>
+
+        <div class="actions">
+          <button id="backBtn" class="ghost" type="button">Back</button>
+          <button id="nextBtn" class="primary" type="button">Next</button>
+        </div>
       </section>
     </main>
 
-    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="builder.js"></script>
   </body>
 </html>

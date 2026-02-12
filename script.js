@@ -1,3 +1,7 @@
+const SUPABASE_URL = 'https://tzzgtvbvyeoittwrtztl.supabase.co'
+const SUPABASE_KEY = 'sb_publishable_kbW9cbIcGxIFm-mZAkyVxg_i16mVuGD'
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+
 const yesBtn = document.getElementById('yesBtn')
 const noBtn = document.getElementById('noBtn')
 const screenQuestion = document.getElementById('screen-question')
@@ -6,8 +10,11 @@ const mediaArea = document.getElementById('mediaArea')
 const resetBtn = document.getElementById('resetBtn')
 const introLine = document.getElementById('introLine')
 const subLine = document.getElementById('subLine')
+const basePhoto = document.getElementById('basePhoto')
+const finalPhoto = document.getElementById('finalPhoto')
+const finalMessage = document.getElementById('finalMessage')
+const errorBox = document.getElementById('error')
 
-// Easy-to-edit phrases and image list
 const noPhrases = [
   'Are you sure?',
   'Pretty please 🥺',
@@ -22,57 +29,25 @@ const noPhrases = [
   'Say yes, cutie 😘',
   'Be mine? 💗',
   'No takesies backsies 🙈',
-  'No refund sorry 🍓',
+  'I brought snacks 🍓',
   'One little yes 🙏',
   'My heart says yes 💓',
 ]
 
-const photoList = [
-  'images/us-01.jpg',
-  'images/us-02.jpg',
-  'images/us-03.jpg',
-  'images/us-04.jpg',
-  'images/us-05.jpg',
-  'images/us-06.jpg',
-  'images/us-07.jpg',
-  'images/us-08.jpg',
-  'images/us-09.jpg',
-  'images/us-10.jpg',
-  'images/us-11.jpg',
-  'images/us-12.jpg',
-  'images/us-13.jpg',
-  'images/us-14.jpg',
-  'images/us-15.jpg',
-  'images/us-16.jpg',
-  'images/us-17.jpg',
-  'images/us-18.jpg',
-  'images/us-19.jpg',
-  'images/us-20.jpg',
-  'images/us-21.jpg',
-  'images/us-22.jpg',
-  'images/us-23.jpg',
-  'images/us-24.jpg',
-  'images/us-25.jpg',
-  'images/us-26.jpg',
-  'images/us-27.jpg',
-  'images/us-28.jpg',
-  'images/us-29.jpg',
-  'images/us-30.jpg',
-]
-
 let noClickCount = 0
 let yesScale = 1
+let photoList = []
 
 const randomFrom = (arr) => arr[Math.floor(Math.random() * arr.length)]
 
 const addPhoto = () => {
+  if (photoList.length === 0) return
   const img = document.createElement('img')
   img.src = randomFrom(photoList)
   img.alt = 'Us'
   img.className = 'photo'
   mediaArea.appendChild(img)
 
-  // Remove older photos so the area doesn't overflow too much
   const photos = mediaArea.querySelectorAll('.photo:not(.base-photo)')
   if (photos.length > 3) {
     photos[0].remove()
@@ -112,7 +87,6 @@ noBtn.addEventListener('click', () => {
   addPhoto()
   hapticFeedback(noBtn)
 
-  // If YES is huge, make it easier to tap.
   if (yesScale > 2.4) {
     yesBtn.style.width = '90%'
   }
@@ -138,3 +112,41 @@ resetBtn.addEventListener('click', () => {
   const extraPhotos = mediaArea.querySelectorAll('.photo:not(.base-photo)')
   extraPhotos.forEach((photo) => photo.remove())
 })
+
+const getSlug = () => {
+  const path = window.location.pathname
+  if (path.startsWith('/v/')) return decodeURIComponent(path.split('/v/')[1])
+  return new URLSearchParams(window.location.search).get('slug')
+}
+
+const loadPage = async () => {
+  const slug = getSlug()
+  if (!slug) {
+    errorBox.textContent = 'Missing link.'
+    errorBox.classList.remove('hidden')
+    return
+  }
+
+  const { data, error } = await supabase
+    .from('valentines')
+    .select('opening_message, final_message, photos')
+    .eq('slug', slug)
+    .single()
+
+  if (error || !data) {
+    errorBox.textContent = 'This link is invalid or expired.'
+    errorBox.classList.remove('hidden')
+    return
+  }
+
+  introLine.textContent = data.opening_message
+  finalMessage.textContent = data.final_message
+  photoList = Array.isArray(data.photos) ? data.photos : []
+
+  if (photoList.length > 0) {
+    basePhoto.src = photoList[0]
+    finalPhoto.src = photoList[1] || photoList[0]
+  }
+}
+
+loadPage()

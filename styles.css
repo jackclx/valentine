@@ -226,6 +226,17 @@ h1 .big {
   display: none;
 }
 
+.error {
+  max-width: 420px;
+  margin: 18px auto 0;
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px 16px;
+  color: var(--accent-dark);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
 @media (min-width: 600px) {
   .buttons {
     flex-direction: row;

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Be My Valentine?</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="app">
+      <section class="card" id="screen-question" aria-live="polite">
+        <div class="hearts" aria-hidden="true">
+          <span class="heart h1">❤</span>
+          <span class="heart h2">❤</span>
+          <span class="heart h3">❤</span>
+          <span class="heart h4">❤</span>
+          <span class="heart h5">❤</span>
+        </div>
+
+        <h1>
+          <span id="introLine">Loading your message...</span><br />
+          <span id="subLine" class="sub">So now the question is…</span>
+          <span class="big">Will you be my Valentine?</span>
+        </h1>
+
+        <div class="buttons">
+          <button id="yesBtn" class="btn btn-yes" type="button">YES</button>
+          <button id="noBtn" class="btn btn-no" type="button">NO</button>
+        </div>
+
+        <div class="media-area" id="mediaArea" aria-hidden="true">
+          <img src="" alt="Us" class="photo base-photo" id="basePhoto" />
+        </div>
+      </section>
+
+      <section class="card celebrate hidden" id="screen-yes" aria-live="polite">
+        <h2>YAY!!! 💖🥹 OFC you’d say yes!</h2>
+        <p class="romantic" id="finalMessage"></p>
+        <img src="" alt="Us" class="photo celebrate-photo" id="finalPhoto" />
+        <div class="confetti" aria-hidden="true"></div>
+        <button id="resetBtn" class="btn btn-yes" type="button">Replay</button>
+      </section>
+
+      <div id="error" class="error hidden"></div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
